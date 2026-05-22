@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NESHRIX · Продуктовые направления</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #06080D;
+  --bg2:    #0C1018;
+  --bg3:    #111820;
+  --card:   #141C28;
+  --card2:  #1A2235;
+  --red:    #CC1F1F;
+  --red2:   #A31818;
+  --red3:   #FF3333;
+  --dim:    #1E2A3D;
+  --w:      #FFFFFF;
+  --t1:     #E2E8F0;
+  --t2:     #94A3B8;
+  --t3:     #475569;
+  --teal:   #0EA87A;
+  --amb:    #F59E0B;
+  --pur:    #8B5CF6;
+  --sky:    #3B82F6;
+  --pink:   #EC4899;
+  --border: rgba(255,255,255,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+}
+
+/* ── HEADER ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6,8,13,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: var(--w);
+}
+
+.header-logo span { color: var(--red3); }
+
+.header-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 2px;
+}
+
+.header-pill {
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 2px;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 80px 48px 60px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(204,31,31,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--red3);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: .95;
+  letter-spacing: 2px;
+  color: var(--w);
+  margin-bottom: 24px;
+}
+
+.hero-title em {
+  color: var(--red3);
+  font-style: normal;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--t2);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-item { }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--w);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.stat-num span { color: var(--red3); font-size: 22px; }
+.stat-label {
+  font-size: 11px;
+  color: var(--t3);
+  letter-spacing: 1px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ── FILTER TABS ── */
+
+
+
+
+
+
+/* ── GRID ── */
+.grid {
+  padding: 0 48px 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 3px;
+}
+
+/* ── CARD ── */
+.card {
+  position: relative;
+  background: var(--card);
+  padding: 36px 32px 28px;
+  border: 1px solid var(--border);
+  cursor: default;
+  transition: transform .25s, background .25s;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent, var(--red));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+
+.card:hover {
+  background: var(--card2);
+  transform: translateY(-3px);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 0%, var(--glow, rgba(204,31,31,0.08)) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.card:hover::after { opacity: 1; }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: var(--icon-bg, rgba(204,31,31,0.12));
+  flex-shrink: 0;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--t3);
+  letter-spacing: 2px;
+}
+
+.card-niche {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent, var(--red3));
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--w);
+  margin-bottom: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--t2);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.card-pain {
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid var(--accent, var(--red));
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 22px;
+}
+
+.card-pain-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--t3);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.card-pain-text {
+  font-size: 13px;
+  color: var(--t1);
+  line-height: 1.6;
+}
+
+.card-agents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.agent-pill {
+  font-size: 11px;
+  padding: 5px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--dim);
+  border-radius: 3px;
+  color: var(--t2);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .5px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.card-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--w);
+}
+
+.card-price-sub {
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ── WIDE CARD ── */
+.card.wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .card.wide { grid-column: span 1; }
+  .grid { padding: 0 20px 60px; }
+  .hero { padding: 60px 20px 40px; }
+  
+  .header { padding: 0 20px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  padding: 40px 48px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-divider-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── ANIMATION ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeUp .5s ease both;
+}
+
+.card:nth-child(1)  { animation-delay: .05s }
+.card:nth-child(2)  { animation-delay: .10s }
+.card:nth-child(3)  { animation-delay: .15s }
+.card:nth-child(4)  { animation-delay: .20s }
+.card:nth-child(5)  { animation-delay: .25s }
+.card:nth-child(6)  { animation-delay: .30s }
+.card:nth-child(7)  { animation-delay: .35s }
+.card:nth-child(8)  { animation-delay: .40s }
+.card:nth-child(9)  { animation-delay: .45s }
+.card:nth-child(10) { animation-delay: .50s }
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: var(--t3);
+}
+
+.footer-copy {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--t3);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">NESH<span>R</span>IX</div>
+  <div class="header-tag">ПРОДУКТОВЫЕ НАПРАВЛЕНИЯ · 2026</div>
+  
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">AI SOLUTIONS · АЗЕРБАЙДЖАН + СНГ</div>
+  <h1 class="hero-title">ГДЕ МЫ<br>МОЖЕМ<br><em>ВЫИГРАТЬ</em></h1>
+  <p class="hero-sub">Продуктовые направления на базе AI-агентов, multi-agent систем и LLM orchestration. Каждая ниша — отдельный рынок с конкретной болью и измеримым ROI.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Ниш</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>K+</span></div>
+      <div class="stat-label">AZN / отдел (старт)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span>–5</span></div>
+      <div class="stat-label">Лет окно</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2<span>мес</span></div>
+      <div class="stat-label">Окупаемость</div>
+    </div>
+  </div>
+</section>
+
+<div class="grid" id="grid">
+
+  <!-- 01 РИТЕЙЛ СЕТИ -->
+  <div class="card" style="--accent:var(--red);--glow:rgba(204,31,31,0.08);--icon-bg:rgba(204,31,31,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🏪</div>
+      <div class="card-num">01</div>
+    </div>
+    <div class="card-niche">Ритейл · Холдинги</div>
+    <div class="card-title">Sinq OS · Ритейл-сеть</div>
+    <div class="card-desc">Операционная система для сети из 1500+ магазинов. Агенты работают на каждом уровне: приёмка товара, аналитика директора, контроль поставщиков, франчайзи-мониторинг.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">100 операторов вбивают накладные вручную. Потери видны только в отчёте. Решения принимаются на устаревших данных.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Приёмка накладных</span>
+      <span class="agent-pill">Аналитика сети</span>
+      <span class="agent-pill">Поставщики</span>
+      <span class="agent-pill">Потери · OOS</span>
+      <span class="agent-pill">Франчайзи</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">50–70K AZN</div>
+        <div class="card-price-sub">/ МОДУЛЬ + РЕТЕЙНЕР</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 02 СТРОИТЕЛЬСТВО -->
+  <div class="card" style="--accent:var(--amb);--glow:rgba(245,158,11,0.08);--icon-bg:rgba(245,158,11,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🏗️</div>
+      <div class="card-num">02</div>
+    </div>
+    <div class="card-niche">Строительство · Девелопмент</div>
+    <div class="card-title">Контроль объектов и подрядчиков</div>
+    <div class="card-desc">Агенты следят за каждым объектом в реальном времени: акты vs смета, сроки по графику, расхождения с подрядчиком. Инвестор получает автоматический отчёт еженедельно.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Смета и факт расходятся на 20–40%. Никто не знает реальную стоимость объекта прямо сейчас. Подрядчики выставляют завышенные акты.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Сверка актов</span>
+      <span class="agent-pill">Контроль сроков</span>
+      <span class="agent-pill">Претензии</span>
+      <span class="agent-pill">Отчёт инвестору</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">60–90K AZN</div>
+        <div class="card-price-sub">/ ОБЪЕКТ</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 04 ЛОГИСТИКА -->
+  <div class="card" style="--accent:#F97316;--glow:rgba(249,115,22,0.08);--icon-bg:rgba(249,115,22,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🚛</div>
+      <div class="card-num">04</div>
+    </div>
+    <div class="card-niche">Логистика · Грузоперевозки</div>
+    <div class="card-title">Диспетчеризация и трекинг</div>
+    <div class="card-desc">Агент заменяет диспетчера: распределяет рейсы, общается с водителями через WhatsApp, фиксирует доставку, автоматически выставляет счёт клиенту.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Диспетчер звонит водителям по очереди. Клиент не знает где его груз. Счета выставляются с задержкой. Excel как основной инструмент.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Распределение рейсов</span>
+      <span class="agent-pill">WhatsApp водитель</span>
+      <span class="agent-pill">Трекинг клиенту</span>
+      <span class="agent-pill">Авто-счёт</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">30–50K AZN</div>
+        <div class="card-price-sub">+ РЕТЕЙНЕР</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 05 МЕДИЦИНА -->
+  <div class="card" style="--accent:var(--teal);--glow:rgba(14,168,122,0.08);--icon-bg:rgba(14,168,122,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🏥</div>
+      <div class="card-num">05</div>
+    </div>
+    <div class="card-niche">Медицина · Клиники</div>
+    <div class="card-title">Запись · Медкарта · Страховая</div>
+    <div class="card-desc">Агент ведёт пациента от записи до выписки: записывает через WhatsApp, напоминает, после приёма заполняет медкарту по голосу врача, готовит документы для страховой.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Колл-центр перегружен. Врач тратит 30% времени на заполнение бумаг. Страховая требует пакет документов — готовится вручную неделями.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Запись · напоминания</span>
+      <span class="agent-pill">STT медкарта</span>
+      <span class="agent-pill">Страховые документы</span>
+      <span class="agent-pill">Расписание врачей</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">50–80K AZN</div>
+        <div class="card-price-sub">+ РЕТЕЙНЕР</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 06 ПРОИЗВОДСТВО -->
+  <div class="card" style="--accent:var(--pur);--glow:rgba(139,92,246,0.08);--icon-bg:rgba(139,92,246,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🏭</div>
+      <div class="card-num">06</div>
+    </div>
+    <div class="card-niche">Производство · Агропром</div>
+    <div class="card-title">Планирование · Качество · Сырьё</div>
+    <div class="card-desc">Агенты следят за производственными линиями: расход сырья, плановые показатели, аномалии в качестве, предсказание поломок. Руководитель видит статус завода в реальном времени.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Перерасход сырья обнаруживается в конце смены. Планирование выпуска на основе интуиции. Поломка оборудования — всегда неожиданность.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Расход сырья</span>
+      <span class="agent-pill">План vs факт</span>
+      <span class="agent-pill">Контроль качества</span>
+      <span class="agent-pill">Предикт. обслуживание</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">80–120K AZN</div>
+        <div class="card-price-sub">/ ЗАВОД</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 07 ГОССЕКТОР -->
+  <div class="card" style="--accent:#64748B;--glow:rgba(100,116,139,0.08);--icon-bg:rgba(100,116,139,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🏛️</div>
+      <div class="card-num">07</div>
+    </div>
+    <div class="card-niche">Государственный сектор</div>
+    <div class="card-title">Госуслуги · Документооборот</div>
+    <div class="card-desc">AI-ассистент для граждан на e-gov.az и автоматизация внутреннего документооборота министерств. Прямой вход через Kanan Mamedov.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Граждане не понимают как получить услугу. Сотрудники тонут в однотипных обращениях. Маршрутизация документов между ведомствами вручную.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Консультант гражданина</span>
+      <span class="agent-pill">Маршрутизация doc</span>
+      <span class="agent-pill">Обработка обращений</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">100–300K AZN</div>
+        <div class="card-price-sub">ГОСКОНТРАКТ</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 08 АВТОНОМНЫЕ SALES-АГЕНТЫ -->
+  <div class="card" style="--accent:var(--pink);--glow:rgba(236,72,153,0.08);--icon-bg:rgba(236,72,153,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🎯</div>
+      <div class="card-num">08</div>
+    </div>
+    <div class="card-niche">B2B Продажи · Любая отрасль</div>
+    <div class="card-title">Автономный Sales-агент</div>
+    <div class="card-desc">Агент ведёт потенциального клиента от первого касания до квалифицированного лида. Исследует компанию, персонализирует сообщение, ведёт диалог, отвечает на возражения, передаёт менеджеру с полным контекстом.</div>
+    <div class="card-pain">
+      <div class="card-pain-label">Боль</div>
+      <div class="card-pain-text">Менеджер тратит 70% времени на холодные контакты которые не конвертируются. Персонализация сообщений занимает часы. Горячие лиды теряются в потоке.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Исследование компании</span>
+      <span class="agent-pill">Персонализация</span>
+      <span class="agent-pill">Диалог · возражения</span>
+      <span class="agent-pill">Квалификация лида</span>
+      <span class="agent-pill">Передача менеджеру</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">20–40K AZN</div>
+        <div class="card-price-sub">ИЛИ SaaS 800 AZN/МЕС</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 09 МОНИТОРИНГ ФИЗИЧЕСКИХ БИЗНЕСОВ -->
+  <div class="card wide" style="--accent:var(--amb);--glow:rgba(245,158,11,0.06);--icon-bg:rgba(245,158,11,0.12)">
+    <div class="card-header">
+      <div class="card-icon">📡</div>
+      <div class="card-num">09</div>
+    </div>
+    <div class="card-niche">Охрана · Рестораны · HoReCa · Офисы · Паркинги</div>
+    <div class="card-title">Мониторинг среды для физических бизнесов</div>
+    <div class="card-desc">Агенты наблюдают за тем что происходит на объекте через камеры, датчики и события — и реагируют без участия человека. Не просто запись, а реальное понимание ситуации.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div style="background:rgba(0,0,0,0.3);padding:16px;border-radius:4px;border-top:2px solid var(--amb)">
+        <div style="font-size:20px;margin-bottom:8px">🛡️</div>
+        <div style="font-weight:600;font-size:13px;color:var(--w);margin-bottom:6px">Охранные предприятия</div>
+        <div style="font-size:12px;color:var(--t2)">Агент видит камеры, распознаёт аномалии, алертует охранника только при реальной угрозе. Не 24/7 просмотр экранов — умный фильтр событий.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);padding:16px;border-radius:4px;border-top:2px solid var(--amb)">
+        <div style="font-size:20px;margin-bottom:8px">🍽️</div>
+        <div style="font-weight:600;font-size:13px;color:var(--w);margin-bottom:6px">Рестораны · HoReCa</div>
+        <div style="font-size:12px;color:var(--t2)">Мониторинг заполненности зала, времени обслуживания, очередей на кассе. Агент видит "столик 7 ждёт 18 минут" и сигнализирует менеджеру.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);padding:16px;border-radius:4px;border-top:2px solid var(--amb)">
+        <div style="font-size:20px;margin-bottom:8px">🅿️</div>
+        <div style="font-weight:600;font-size:13px;color:var(--w);margin-bottom:6px">Паркинги · Офисы</div>
+        <div style="font-size:12px;color:var(--t2)">Распознавание номеров, управление доступом, мониторинг посещаемости зон. Автоматические отчёты владельцу — без охранника у шлагбаума.</div>
+      </div>
+    </div>
+    <div class="card-pain">
+      <div class="card-pain-label">Общая боль</div>
+      <div class="card-pain-text">Физический бизнес не знает что происходит на объекте без человека за экраном. Инциденты обнаруживаются постфактум. Нет данных о паттернах — только записи которые никто не смотрит.</div>
+    </div>
+    <div class="card-agents">
+      <span class="agent-pill">Computer Vision</span>
+      <span class="agent-pill">Распознавание событий</span>
+      <span class="agent-pill">Умные алерты</span>
+      <span class="agent-pill">Паттерн-анализ</span>
+      <span class="agent-pill">Автоотчёты</span>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">25–60K AZN</div>
+        <div class="card-price-sub">/ ОБЪЕКТ + РЕТЕЙНЕР</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 10 REAL-TIME DECISION SUPPORT -->
+  <div class="card wide" style="--accent:var(--teal);--glow:rgba(14,168,122,0.06);--icon-bg:rgba(14,168,122,0.12)">
+    <div class="card-header">
+      <div class="card-icon">🧠</div>
+      <div class="card-num">10</div>
+    </div>
+    <div class="card-niche">Горизонтальный продукт · Любая отрасль</div>
+    <div class="card-title">Real-time Decision Intelligence для руководителя</div>
+    <div class="card-desc">Не дашборд который ждёт пока ты откроешь. Агент который постоянно мониторит ситуацию и <strong style="color:var(--teal)">сам инициирует разговор</strong> когда что-то важное происходит. Пишет тебе в Telegram.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div>
+        <div style="font-size:11px;color:var(--t3);letter-spacing:2px;margin-bottom:12px;font-family:'JetBrains Mono',monospace">КАК РАБОТАЕТ</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="width:20px;height:20px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px">1</div>
+            <div style="font-size:12px;color:var(--t2)">Агент-монитор собирает данные из всех источников каждые 5 минут</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="width:20px;height:20px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px">2</div>
+            <div style="font-size:12px;color:var(--t2)">Агент-аналитик видит аномалию или паттерн, оценивает важность</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="width:20px;height:20px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px">3</div>
+            <div style="font-size:12px;color:var(--t2)">Агент-коммуникатор формулирует сигнал и отправляет в Telegram с рекомендацией</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="width:20px;height:20px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px">4</div>
+            <div style="font-size:12px;color:var(--t2)">Руководитель отвечает — агент исполняет или эскалирует</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--t3);letter-spacing:2px;margin-bottom:12px;font-family:'JetBrains Mono',monospace">ПРИМЕРЫ СИГНАЛОВ</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;border-left:2px solid var(--teal)">
+            <div style="font-size:11px;color:var(--t2)">«Продажи на 23% ниже плана — склад 4 не отгрузил с утра. Вот контакт.»</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;border-left:2px solid var(--amb)">
+            <div style="font-size:11px;color:var(--t2)">«Маржа падает по вторникам 3 недели подряд. Паттерн — хочешь разобрать?»</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;border-left:2px solid var(--red3)">
+            <div style="font-size:11px;color:var(--t2)">«Поставщик AzerSüd снова задержал — уже 4-й раз за квартал. Претензия готова.»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div>
+        <div class="card-price">40–70K AZN</div>
+        <div class="card-price-sub">ГОРИЗОНТАЛЬНЫЙ · ЛЮБАЯ ОТРАСЛЬ</div>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+</div>
+
+
+<section style="padding:0 48px 80px">
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-top:48px;border-top:1px solid rgba(255,255,255,0.06)">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#475569;letter-spacing:3px;text-transform:uppercase;white-space:nowrap">ПРИОРИТИЗАЦИЯ НАПРАВЛЕНИЙ</div>
+    <div style="flex:1;height:1px;background:rgba(255,255,255,0.06)"></div>
+  </div>
+
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:700px;border-collapse:collapse;font-size:13px">
+    <thead>
+      <tr style="background:#0C1018;border-bottom:1px solid rgba(255,255,255,0.06)">
+        <th style="text-align:left;padding:13px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;letter-spacing:2px;font-weight:500">НАПРАВЛЕНИЕ</th>
+        <th style="text-align:center;padding:13px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;letter-spacing:2px;font-weight:500">ЧЕК</th>
+        <th style="text-align:center;padding:13px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;letter-spacing:2px;font-weight:500">СКОРОСТЬ ВХОДА</th>
+        <th style="text-align:center;padding:13px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;letter-spacing:2px;font-weight:500">ПРИОРИТЕТ</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(204,31,31,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#CC1F1F;margin-right:10px">01</span>
+          Ритейл-сеть · Sinq OS
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">50–70K <span style="font-size:10px;color:#475569;font-weight:400">AZN / отдел</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#0EA87A">Уже идём · Veyseloglu</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(204,31,31,0.2);color:#FF3333;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">ФЛАГМАН</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">06</span>
+          Производство · Агропром
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">80–120K <span style="font-size:10px;color:#475569;font-weight:400">AZN / завод</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#0EA87A">Быстро · та же архитектура</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(14,168,122,0.15);color:#0EA87A;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P1</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">10</span>
+          Real-time Decision Intelligence
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">40–70K <span style="font-size:10px;color:#475569;font-weight:400">AZN</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#0EA87A">Быстро · Avanta уже основа</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(14,168,122,0.15);color:#0EA87A;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P1</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">04</span>
+          Логистика · Грузоперевозки
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">30–50K <span style="font-size:10px;color:#475569;font-weight:400">AZN + ретейнер</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#0EA87A">Очень быстро · массовый рынок</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(14,168,122,0.15);color:#0EA87A;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P1</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">02</span>
+          Строительство · Девелопмент
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">60–90K <span style="font-size:10px;color:#475569;font-weight:400">AZN / объект</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#F59E0B">Средне · нужны связи</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(245,158,11,0.15);color:#F59E0B;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P2</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">08</span>
+          Автономный Sales-агент
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">20–40K <span style="font-size:10px;color:#475569;font-weight:400">AZN · SaaS опция</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#F59E0B">Средне · нужен тест на рынке</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(245,158,11,0.15);color:#F59E0B;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P2</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">05</span>
+          Медицина · Клиники
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">50–80K <span style="font-size:10px;color:#475569;font-weight:400">AZN + ретейнер</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#F59E0B">Средне · специфика отрасли</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(245,158,11,0.15);color:#F59E0B;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P2</span>
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">09</span>
+          Мониторинг физ. бизнесов
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">25–60K <span style="font-size:10px;color:#475569;font-weight:400">AZN / объект</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#F59E0B">Средне · нужна CV инфра</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(245,158,11,0.15);color:#F59E0B;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P2</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:15px 16px;color:#E2E8F0;font-weight:600">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;margin-right:10px">07</span>
+          Государственный сектор
+        </td>
+        <td style="padding:15px 16px;text-align:center;color:#fff;font-weight:700">100–300K <span style="font-size:10px;color:#475569;font-weight:400">AZN контракт</span></td>
+        <td style="padding:15px 16px;text-align:center;font-size:12px;color:#EF4444">Долго · тендеры и бюрократия</td>
+        <td style="padding:15px 16px;text-align:center">
+          <span style="background:rgba(100,116,139,0.15);color:#64748B;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:2px;font-family:'JetBrains Mono',monospace">P3</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-brand">NESHRIX</div>
+  <div class="footer-copy">PRODUCT DIRECTIONS · BAKU · 2026 · CONFIDENTIAL</div>
+</footer>
+
+<script>
+  });
+}
+
+// Animate reuse bars on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const fills = e.target.querySelectorAll('.      fills.forEach(f => {
+        const w = f.style.width;
+        f.style.width = '0';
+        setTimeout(() => { f.style.width = w; }, 100);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.card').forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
